@@ -1,5 +1,19 @@
 # RANTSS (or blog)
 
+## love you goodnight - 22.11.2026
+
+i told her im into her  
+she said she couldnt be in a relationship  
+but we were both drunk so it may be different  
+but regardless  
+her grandma found out she was drunk and called us and said she wants to call social workers on her 
+and we couldnt contact her since  
+im really worried  
+
+i also feel like its my fault because i gave her alcohol the first time
+and i shouldve been more strict and give her less and you know  
+but i hope its all going to be fine and nothing bad happens  
+
 ## friday 13th - 13.11.2026
 
 do u remember saturday? it happened again  
