@@ -1,5 +1,15 @@
 # RANTSS (or blog)
 
+## keep lying to yourself - 1.12.2026
+
+okay to start off its all fine im so thankful  
+i have no idea how  
+but on the other side im still unwell my dysphoria is killing me  
+i feel like im fake in the sense of everything  
+in my womanliness but also that i love her before i had crush on her i actually loved her as a person
+now im just jealous of everyone; before i wanted all the best for her now i just want her for myself
+im so selfish
+
 ## love you goodnight - 22.11.2026
 
 i told her im into her  

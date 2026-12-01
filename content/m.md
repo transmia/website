@@ -9,7 +9,7 @@
 
 ## Cost
 
-65€ BTC + 33€ + 5€ shipping = ~105€
+65€ BTC + 33€ + 5€ shipping + ~10€ crypto fees = ~115€
 
 ## Dosage
 
