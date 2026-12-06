@@ -22,7 +22,7 @@ please donntt
 
 ## your sexuality??
 
-finsexual (?) and demiromantic and not strictly monogamous
+[finsexual](https://lgbtqia.wiki/wiki/Finsexual), [demiromantic](https://lgbtqia.wiki/wiki/Demiromantic) and [ambiamorous](https://lgbtqia.wiki/wiki/Ambiamorous) :3
 
 ## What do you do?
 
