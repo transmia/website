@@ -1,5 +1,14 @@
 # RANTSS (or blog)
 
+## [rät](https://www.youtube.com/watch?v=LpxT9TLGoLI) - 6.12.2026
+
+i hate ai so much  
+bitcoin is going down all my hope was there predictions are saying it will go up i dont know if i believe that  
+on the beginning of november i was so hopeful  
+naive me  
+
+happy [St. Nicolaus](https://en.wikipedia.org/wiki/Saint_Nicholas) if you celebrate that
+
 ## keep lying to yourself - 1.12.2026
 
 okay to start off its all fine im so thankful  
