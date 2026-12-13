@@ -403,7 +403,7 @@ li::before {
 @media (max-width: 768px) {
   body {
     padding: 5px;
-    font-size: 18px;
+    font-size: 11px;
   }
 
   #layout {
@@ -429,17 +429,17 @@ li::before {
   }
 
   #content-inner h1 {
-    font-size: 24px;
-    margin: 15px 0 10px 0;
+    font-size: 20px;
+    margin: 10px 0 -10px 0;
   }
 
   #content-inner h2 {
-    font-size: 18px;
+    font-size: 15px;
   }
 
   #content-area {
-    padding: 12px 12px;
-    font-size: 18px;
+    padding: 10px 10px;
+    font-size: 11px;
     line-height: 1.6;
   }
 
@@ -453,11 +453,7 @@ li::before {
   }
 
   li {
-    font-size: 18px;
-  }
-
-  .sparkle {
-    font-size: 18px;
+    font-size: 11px;
   }
 
   #content-inner img,
