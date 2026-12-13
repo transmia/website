@@ -8,7 +8,7 @@ Hiiii im *Mia* and this is my cute little website :33
 
 ## Why did you choose Mia??
 
-idk i like it
+its short, its [**trans**lingual](https://en.wiktionary.org/wiki/translingual), its cute and its neutral (like its not harsh in the literary version)
 
 ## Who are you really?
 
@@ -22,7 +22,13 @@ please donntt
 
 ## your sexuality??
 
-[finsexual](https://lgbtqia.wiki/wiki/Finsexual), [demiromantic](https://lgbtqia.wiki/wiki/Demiromantic) and [ambiamorous](https://lgbtqia.wiki/wiki/Ambiamorous) :3
+<img class="flag" src="./images/flags/Finsexual.png" alt=""> [finsexual](https://lgbtqia.wiki/wiki/Finsexual), 
+<img class="flag" src="./images/flags/Demiromantic.png" alt=""> [demiromantic](https://lgbtqia.wiki/wiki/Demiromantic) and 
+<img class="flag" src="./images/flags/Ambiamorous.png" alt=""> [ambiamorous](https://lgbtqia.wiki/wiki/Ambiamorous)  
+aand my other "unofficial" flags are  
+<img class="flag" src="./images/flags/Cuddly Transfem.png" alt=""> cuddly transfem and 
+<img class="flag" src="./images/flags/Cherry-Cola Romantic.png" alt=""> cherry-cola romantic
+:3
 
 ## What do you do?
 

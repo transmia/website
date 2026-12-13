@@ -1,5 +1,14 @@
 # RANTSS (or blog)
 
+## eyeliner - 12.12.2026
+
+today i went to christmas market in our city as the camera "guy"  
+shot a lot of people there ehm ehm  
+it was boring but it was better than being with my dad  
+i also met *her* there but only for a while she was going out with her friend  
+yeah i dont know i still feel like shit  
+also when i came home my dad was angry at me for having a fucking simple eyeliner  
+
 ## [rät](https://www.youtube.com/watch?v=LpxT9TLGoLI) - 6.12.2026
 
 i hate ai so much  

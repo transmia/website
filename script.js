@@ -40,6 +40,17 @@ async function loadPage(file, pushState = true) {
   document.querySelectorAll('.nav-link').forEach(l => {
     l.classList.toggle('active', l.dataset.file === file);
   });
+  document.querySelectorAll('img.flag').forEach(img => {
+    if (img.parentElement && img.parentElement.tagName === 'A') return;
+
+    const link = document.createElement('a');
+    link.href = img.src;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+
+    img.parentNode.insertBefore(link, img);
+    link.appendChild(img);
+  });
   if (pushState) {
     const page = file.replace(/\.md$/, '');
     history.pushState(null, '', '#' + page);
