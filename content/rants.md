@@ -1,5 +1,13 @@
 # RANTSS (or blog)
 
+## bonnie blue :sob: - 15.12.2026
+
+haii im better finally omg i went out with her (only for like 2 hours) and it was really
+great she made me feel better omg yay i love her  
+we literally only went to eat poke and it was really good and we talked a lot about stuff and she calmed me down omg  
+im finally happy and my hoodie smells like her yay :3  
+(context to the bonnie blue, she found a tiny [glaceon](https://bulbapedia.bulbagarden.net/wiki/Glaceon_(Pok%C3%A9mon)) figure and she asked me what its name should be and i said its blue and then bonnie blue since thats what came into my mind first so like yeah)
+
 ## eyeliner - 12.12.2026
 
 today i went to christmas market in our city as the camera "guy"  
