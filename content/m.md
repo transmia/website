@@ -9,7 +9,8 @@
 
 ## Cost
 
-65€ BTC + 33€ + 5€ shipping + ~10€ crypto fees = ~115€
+65€ BTC + 33€ + 5€ shipping + ~10€ crypto fees = ~105€
+(and your ENTIRE FUCKING MENTAL HEALTH if you plan it like me buying RIGHT BEFORE THE DIP <3)
 
 ## Dosage
 

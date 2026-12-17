@@ -1,5 +1,22 @@
 # RANTSS (or blog)
 
+## woe is me - 17.12.2026
+
+kill me please i dont want to be here please for fucks sake  
+i have enough of all of this i dont want to be here please  
+fuckign technology fucking social stupid existance just let me live in the woods  
+
+why am i different from others why exactly me why do i have a mind why am i not an npc like the others why arent we all one entity why am i different  
+everyone just is but i am and i think  
+
+how to describe it idk when youre drunk you arent thinking you just are like everyone else to your own perception obviously of your brain which may or may not actually exist noone knows its all uncertain but already given all of this is just because some atoms formed some way and produced some energy some amount of time ago  
+we have all the choices but in reality none at all  
+i really want to get out of this world im thinking about suicide every fucking day i have enough  
+whats stopping me from being finally "free" is my dependency on other people its circular i know i depend on them and they on me if i remove myself they loose a dependency and thats not fucking good i love everyone yes but i cant continue loving everyone if i hate myself and hate this fucking world    
+
+oh what i would give for just being an npc  
+just allow me to be generic allow me to be noone allow me to be a sad japanese bussiness man working overtime every day and killing himself at the end of today 
+
 ## bonnie blue :sob: - 15.12.2026
 
 haii im better finally omg i went out with her (only for like 2 hours) and it was really
