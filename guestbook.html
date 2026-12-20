@@ -22,6 +22,8 @@
 
     <div id="gb-ctx-menu">
         <div class="gb-ctx-item" id="gb-ctx-merge">request merge</div>
+        <div class="gb-ctx-item" id="gb-ctx-about">about this tile</div>
+        <div class="gb-ctx-item" id="gb-ctx-oma" style="display: none;">pray to Oma</div>
         <hr class="gb-ctx-sep">
         <div class="gb-ctx-item" id="gb-ctx-close">close menu</div>
     </div>
@@ -46,6 +48,7 @@
         </div>
 
         <div id="gb-canvas-area">
+            <div id="oma-flash">+1 oma points (youll live better or something idk)</div>
             <div id="gb-world">
                 <div id="gb-viewport-hint">scroll to explore</div>
             </div>
@@ -109,9 +112,13 @@
         const sizeSlider = document.getElementById("gb-pen-size");
         const ctxMenu = document.getElementById("gb-ctx-menu");
         const ctxMerge = document.getElementById("gb-ctx-merge");
+        const ctxAbout = document.getElementById("gb-ctx-about");
+        const ctxOma = document.getElementById("gb-ctx-oma");
         const ctxClose = document.getElementById("gb-ctx-close");
 
         let ctxTargetSlot = null;
+        let tileLastEdited = new Map();
+        let tileOwnerCounts = new Map();
 
         function updateSliderFill() {
             const pct = ((+sizeSlider.value - +sizeSlider.min) / (+sizeSlider.max - +sizeSlider.min) * 100).toFixed(1) + "%";
@@ -394,7 +401,6 @@
         let drawPending = false;
         let pendingWx = 0, pendingWy = 0;
 
-        // right-button: drag = erase, hold still = context menu
         const CTX_HOLD_MS = 400;
         const CTX_EPSILON = 6;
         let rightErasing = false;
@@ -517,6 +523,8 @@
                 ctxMerge.classList.remove("disabled");
             }
 
+            ctxOma.style.display = slot === 2 ? "block" : "none";
+
             const menuW = 160, menuH = 80;
             let left = clientX + 4;
             let top = clientY + 4;
@@ -534,25 +542,65 @@
 
         canvasArea.addEventListener("touchstart", e => {
             if (e.touches.length !== 1) return;
+            e.preventDefault();
+            hideCtxMenu();
             const touch = e.touches[0];
             longPressPos = { x: touch.clientX, y: touch.clientY };
+            
+            const rect = canvasArea.getBoundingClientRect();
+            const wx = (touch.clientX - rect.left + canvasArea.scrollLeft) / zoom;
+            const wy = (touch.clientY - rect.top + canvasArea.scrollTop) / zoom;
+            
+            if (inMyTile(wx, wy)) {
+                tool = "pen";
+                snapshotForUndo();
+                drawing = true;
+                drawAt(wx, wy, null, null);
+                lastX = wx; lastY = wy;
+            } else {
+                panning = true;
+                panStartX = touch.clientX; panStartY = touch.clientY;
+                panScrollX = canvasArea.scrollLeft; panScrollY = canvasArea.scrollTop;
+                panLastX = touch.clientX; panLastY = touch.clientY;
+            }
+            
             longPressTimer = setTimeout(() => {
-                const rect = canvasArea.getBoundingClientRect();
-                const wx = (longPressPos.x - rect.left + canvasArea.scrollLeft) / zoom;
-                const wy = (longPressPos.y - rect.top + canvasArea.scrollTop) / zoom;
                 const slot = slotAtWorldPos(wx, wy);
                 if (slot === null) return;
                 if (slot === mySlot && !ALLOW_SELF_MERGE) return;
                 showCtxMenu(longPressPos.x, longPressPos.y, slot);
             }, 500);
-        }, { passive: true });
+        });
 
-        canvasArea.addEventListener("touchmove", () => {
+        canvasArea.addEventListener("touchmove", e => {
+            if (e.touches.length !== 1) return;
+            e.preventDefault();
             if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
-        }, { passive: true });
+            
+            const touch = e.touches[0];
+            const rect = canvasArea.getBoundingClientRect();
+            const wx = (touch.clientX - rect.left + canvasArea.scrollLeft) / zoom;
+            const wy = (touch.clientY - rect.top + canvasArea.scrollTop) / zoom;
+            
+            if (drawing) {
+                pendingWx = wx; pendingWy = wy;
+                if (!drawPending) {
+                    drawPending = true;
+                    requestAnimationFrame(() => {
+                        drawAt(pendingWx, pendingWy, lastX, lastY);
+                        lastX = pendingWx; lastY = pendingWy;
+                        drawPending = false;
+                    });
+                }
+            } else if (panning) {
+                canvasArea.scrollLeft = panScrollX - (touch.clientX - panStartX);
+                canvasArea.scrollTop = panScrollY - (touch.clientY - panStartY);
+            }
+        });
 
-        canvasArea.addEventListener("touchend", () => {
+        canvasArea.addEventListener("touchend", e => {
             if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+            stopDraw(); stopPan();
         });
 
         document.addEventListener("mousedown", e => {
@@ -571,6 +619,17 @@
                 return;
             }
             showMergeRequestConfirm(slot);
+        });
+
+        ctxAbout.addEventListener("click", () => {
+            const slot = ctxTargetSlot;
+            hideCtxMenu();
+            if (slot !== null) showAboutTile(slot);
+        });
+
+        ctxOma.addEventListener("click", () => {
+            hideCtxMenu();
+            onOmaClick();
         });
 
         function scheduleSave() {
@@ -860,6 +919,84 @@
             return ctx.getImageData(0, 0, TILE_W, TILE_H);
         }
 
+        function formatDateTime(dateString) {
+            if (!dateString) return "unknown";
+            const date = new Date(dateString);
+            
+            const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            let locale = navigator.language || "en-US";
+            
+            if (timeZone.startsWith("Europe/")) {
+                const countryMap = {
+                    "Europe/Berlin": "de-DE",
+                    "Europe/Vienna": "de-AT",
+                    "Europe/Paris": "fr-FR",
+                    "Europe/London": "en-GB",
+                    "Europe/Amsterdam": "nl-NL",
+                    "Europe/Brussels": "fr-BE",
+                    "Europe/Zurich": "de-CH",
+                    "Europe/Rome": "it-IT",
+                    "Europe/Madrid": "es-ES",
+                    "Europe/Stockholm": "sv-SE",
+                    "Europe/Copenhagen": "da-DK",
+                    "Europe/Oslo": "nb-NO",
+                    "Europe/Helsinki": "fi-FI",
+                    "Europe/Warsaw": "pl-PL",
+                    "Europe/Prague": "cs-CZ",
+                    "Europe/Athens": "el-GR",
+                    "Europe/Budapest": "hu-HU",
+                    "Europe/Bucharest": "ro-RO",
+                    "Europe/Sofia": "bg-BG",
+                    "Europe/Belgrade": "sr-RS",
+                    "Europe/Zagreb": "hr-HR",
+                    "Europe/Ljubljana": "sl-SI",
+                    "Europe/Lisbon": "pt-PT",
+                    "Europe/Dublin": "en-IE",
+                    "Europe/Moscow": "ru-RU",
+                    "Europe/Istanbul": "tr-TR",
+                };
+                locale = countryMap[timeZone] || locale;
+            }
+
+            const options = {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            };
+            
+            return new Intl.DateTimeFormat(locale, options).format(date);
+        }
+
+        function showAboutTile(slot) {
+            const ownerCount = tileOwnerCounts.get(slot) ?? 0;
+            const lastEditedRaw = tileLastEdited.get(slot) ?? "unknown";
+            const lastEdited = formatDateTime(lastEditedRaw);
+
+            const omaText = slot === 2 ? "<br>(that green is their favorite color)" : "";
+            
+            const ov = makeOverlay();
+            ov.innerHTML = `
+                <div class="gb-popup">
+                    <h2>about tile #${slot}</h2>
+                    <p><strong>owners:</strong> ${ownerCount}<br>this means how many devices owns this tile, not how many people. usually a single person has more devices so they merge into one tile.<br><strong>last edited:</strong> ${lastEdited}${omaText}</p>
+                    <div class="gb-btn-row">
+                        <button class="gb-btn secondary" id="gb-about-close">close</button>
+                    </div>
+                </div>`;
+            ov.querySelector("#gb-about-close").addEventListener("click", () => removeOverlay(ov));
+        }
+
+        function onOmaClick() {
+            const omaFlash = document.getElementById("oma-flash");
+            omaFlash.classList.remove("flash");
+            void omaFlash.offsetWidth;
+            omaFlash.classList.add("flash");
+        }
+
         async function init() {
             status.textContent = "connectiting...";
 
@@ -872,11 +1009,16 @@
 
             const { data: rows, error } = await supabase
                 .from("tiles")
-                .select("slot, owners")
+                .select("slot, owners, updated_at")
                 .order("slot")
                 .limit(10000);
 
             if (error) { status.textContent = "error :("; console.error(error); return; }
+
+            for (const row of rows) {
+                tileOwnerCounts.set(row.slot, Array.isArray(row.owners) ? row.owners.length : 0);
+                tileLastEdited.set(row.slot, row.updated_at ? new Date(row.updated_at).toLocaleString() : "unknown");
+            }
 
             const myRow = rows.find(r => Array.isArray(r.owners) && r.owners.includes(userId));
 

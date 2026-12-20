@@ -1,5 +1,9 @@
 # RANTSS (or blog)
 
+## trust issues - 20.12.2026
+
+i dont have much to say im just sad of myself i dont think i deserve anyone and im so so sorry for everything i ever did  
+
 ## woe is me - 17.12.2026
 
 kill me please i dont want to be here please for fucks sake  

@@ -637,6 +637,36 @@ li::before {
     color: #a07080;
 }
 
+#oma-flash {
+  position: sticky;
+  top: 10px;
+  left: 10px;
+  font-size: 14px;
+  color: #c07080;
+  font-weight: bold;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 9999;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+#oma-flash.flash {
+  animation: omaFlash 1s ease-out;
+}
+
+@keyframes omaFlash {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .flag {
   display: inline-block !important;
   width: 1.5em !important;
