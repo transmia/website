@@ -1,5 +1,15 @@
 # RANTSS (or blog)
 
+## one wish willow - 21.12.2026
+
+only "productive" thing today i did was watch [Obsession](https://www.imdb.com/title/tt37287335/)  
+got me thinking about the *One Wish Willow* and what i would wish  
+yes thats all
+
+i hate myself i hate myself so much  
+im jealous of EVERYTHING she does i do not want that if i really loved her i would want the best for her I DO WANT THE BEST FOR HER so why am i feeling jealous
+about everything she does why do i want her for myself why am i so selfish i dont deserve her at all  
+
 ## trust issues - 20.12.2026
 
 i dont have much to say im just sad of myself i dont think i deserve anyone and im so so sorry for everything i ever did  

@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>guestbook!!</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="data:,">
@@ -546,11 +547,11 @@
             hideCtxMenu();
             const touch = e.touches[0];
             longPressPos = { x: touch.clientX, y: touch.clientY };
-            
+
             const rect = canvasArea.getBoundingClientRect();
             const wx = (touch.clientX - rect.left + canvasArea.scrollLeft) / zoom;
             const wy = (touch.clientY - rect.top + canvasArea.scrollTop) / zoom;
-            
+
             if (inMyTile(wx, wy)) {
                 tool = "pen";
                 snapshotForUndo();
@@ -563,7 +564,7 @@
                 panScrollX = canvasArea.scrollLeft; panScrollY = canvasArea.scrollTop;
                 panLastX = touch.clientX; panLastY = touch.clientY;
             }
-            
+
             longPressTimer = setTimeout(() => {
                 const slot = slotAtWorldPos(wx, wy);
                 if (slot === null) return;
@@ -576,12 +577,12 @@
             if (e.touches.length !== 1) return;
             e.preventDefault();
             if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
-            
+
             const touch = e.touches[0];
             const rect = canvasArea.getBoundingClientRect();
             const wx = (touch.clientX - rect.left + canvasArea.scrollLeft) / zoom;
             const wy = (touch.clientY - rect.top + canvasArea.scrollTop) / zoom;
-            
+
             if (drawing) {
                 pendingWx = wx; pendingWy = wy;
                 if (!drawPending) {
@@ -793,10 +794,10 @@
 
         function showMergeFinalConfirm(req, mode) {
             const modeLabels = {
-                "keep-mine":     "keep your drawing",
-                "keep-theirs":   "replace with their drawing",
-                "clear":         "clear both drawings",
-                "mine-on-top":   "blend both (yours on top)",
+                "keep-mine": "keep your drawing",
+                "keep-theirs": "replace with their drawing",
+                "clear": "clear both drawings",
+                "mine-on-top": "blend both (yours on top)",
                 "theirs-on-top": "blend both (theirs on top)",
             };
             const ov = makeOverlay();
@@ -922,10 +923,10 @@
         function formatDateTime(dateString) {
             if (!dateString) return "unknown";
             const date = new Date(dateString);
-            
+
             const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
             let locale = navigator.language || "en-US";
-            
+
             if (timeZone.startsWith("Europe/")) {
                 const countryMap = {
                     "Europe/Berlin": "de-DE",
@@ -967,7 +968,7 @@
                 second: "2-digit",
                 hour12: false
             };
-            
+
             return new Intl.DateTimeFormat(locale, options).format(date);
         }
 
@@ -977,7 +978,7 @@
             const lastEdited = formatDateTime(lastEditedRaw);
 
             const omaText = slot === 2 ? "<br>(that green is their favorite color)" : "";
-            
+
             const ov = makeOverlay();
             ov.innerHTML = `
                 <div class="gb-popup">
@@ -1064,7 +1065,7 @@
                                 const c = tileBySlot.get(slot);
                                 if (c) c.getContext("2d").putImageData(id, 0, 0);
                             })
-                            .catch(() => {});
+                            .catch(() => { });
                     }
                 }
             }
@@ -1152,4 +1153,5 @@
     </script>
     <script src="cursor.js"></script>
 </body>
+
 </html>
