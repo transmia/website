@@ -1,5 +1,12 @@
 # RANTSS (or blog)
 
+## merry transmas - 24.12.2026
+
+Merry transmas everybody!
+
+i got a soldering iron and [Meddle](https://en.wikipedia.org/wiki/Meddle) LP  
+tbh i do meddle a lot so thats fitting  
+
 ## one wish willow - 21.12.2026
 
 only "productive" thing today i did was watch [Obsession](https://www.imdb.com/title/tt37287335/)  
