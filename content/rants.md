@@ -1,5 +1,14 @@
 # RANTSS (or blog)
 
+## christmas day - 25.12.2026
+
+i havent showered in like 4 days  
+i have to today tho tomorrow im going out for the xmas with my friends  
+i made them gifts but to be fair theyre little lame i know but whatever atleast something  
+
+starting every sentence with i... reminds me of a [song](https://genius.com/Olympic-ja-lyrics)  
+also i soldered a few cables on my project today with the new soldering iron and thats all i did  
+
 ## merry transmas - 24.12.2026
 
 Merry transmas everybody!
@@ -98,7 +107,7 @@ idk im conflicted on my feelings
 
 ## I GOT MY IG BACK - 12.11.2026
 
-BWAAAA omg im so happy CEAH actually did something and i got unbanned!!!  
+BWAAAA omg im so happy [CEAH](https://ceappeals.online/en/home/) actually did something and i got unbanned!!!  
 i can be a dysfunctioning part of the society again!!  
 okie well and thats all and ehm yeah and also i think im in love with her  
 
@@ -123,7 +132,7 @@ After like 10 minutes they responsed that they checked again and were sure i am 
 to them and they still decided not). So i now dont have an instagram account and i lost contact with like 50 people because 
 instagram is the only thing i had of them.  
 great  
-i filled a CEAH case and im waiting  
+i filled a [CEAH](https://ceappeals.online/en/home/) case and im waiting  
 to all the people that check here i love you i didnt forget of you and i miss you  
 <3
 

@@ -986,9 +986,304 @@
                     <p><strong>owners:</strong> ${ownerCount}<br>this means how many devices owns this tile, not how many people. usually a single person has more devices so they merge into one tile.<br><strong>last edited:</strong> ${lastEdited}${omaText}</p>
                     <div class="gb-btn-row">
                         <button class="gb-btn secondary" id="gb-about-close">close</button>
+                        ${slot === 0 ? '<button class="gb-btn primary" id="gb-sierpinski">110 37 137 42 73 57</button>' : ''}
                     </div>
                 </div>`;
             ov.querySelector("#gb-about-close").addEventListener("click", () => removeOverlay(ov));
+            const sierpinskiBtn = ov.querySelector("#gb-sierpinski");
+            if (sierpinskiBtn) {
+                sierpinskiBtn.addEventListener("click", () => {
+                    navigator.clipboard.writeText("110 37 137 42 73 57");
+                    drawSierpinskiAnimation();
+                    removeOverlay(ov);
+                });
+            }
+        }
+
+        function drawSierpinskiAnimation() {
+            removeOverlay(document.querySelector(".gb-overlay"));
+            
+            const canvas = document.createElement("canvas");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.style.position = "fixed";
+            canvas.style.top = "0";
+            canvas.style.left = "0";
+            canvas.style.zIndex = "10000";
+            canvas.style.cursor = "pointer";
+            document.body.appendChild(canvas);
+            
+            const ctx = canvas.getContext("2d");
+            const cols = canvas.width;
+            const rows = canvas.height;
+            
+            const allRows = [];
+            
+            let currentRow = new Uint8Array(cols);
+            currentRow[Math.floor(cols / 2)] = 1;
+            
+            function applySierpinski(prevRow) {
+                const newRow = new Uint8Array(prevRow.length);
+                for (let i = 0; i < prevRow.length; i++) {
+                    const left = i > 0 ? prevRow[i - 1] : 0;
+                    const right = i < prevRow.length - 1 ? prevRow[i + 1] : 0;
+                    newRow[i] = left ^ right;
+                }
+                return newRow;
+            }
+            
+            allRows.push(new Uint8Array(currentRow));
+            for (let i = 1; i < rows; i++) {
+                currentRow = applySierpinski(currentRow);
+                allRows.push(new Uint8Array(currentRow));
+            }
+            
+            const rowsPerFrame = 3;
+            let rowIndex = 0;
+            let isAnimating = true;
+            
+            function drawAnimationFrame() {
+                if (rowIndex >= rows) {
+                    canvas.style.cursor = "pointer";
+                    isAnimating = false;
+                    canvas.addEventListener("click", handleCanvasClick);
+                    return;
+                }
+                
+                for (let r = 0; r < rowsPerFrame && rowIndex < rows; r++) {
+                    const y = rowIndex;
+                    const row = allRows[y];
+                    
+                    for (let col = 0; col < cols; col++) {
+                        if (row[col] === 1) {
+                            ctx.fillStyle = "#000";
+                            ctx.fillRect(col, y, 1, 1);
+                        }
+                    }
+                    
+                    const invertedY = rows - 1 - y;
+                    const invertedRow = allRows[invertedY];
+                    const halfWidth = Math.floor(cols / 2) + 50;
+                    
+                    for (let col = 0; col < cols; col++) {
+                        if (invertedRow[col] === 1) {
+                            const shiftedColLeft = (col - halfWidth + cols) % cols;
+                            ctx.fillStyle = "#000";
+                            ctx.fillRect(shiftedColLeft, y, 1, 1);
+                            
+                            const shiftedColRight = (col + halfWidth) % cols;
+                            ctx.fillStyle = "#000";
+                            ctx.fillRect(shiftedColRight, y, 1, 1);
+                        }
+                    }
+                    
+                    rowIndex++;
+                }
+                
+                requestAnimationFrame(drawAnimationFrame);
+            }
+            
+            function handleCanvasClick() {
+                if (isAnimating) return;
+                
+                const originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                
+                canvas.removeEventListener("click", handleCanvasClick);
+                
+                const copies = [];
+                const numCopies = 10;
+                const offsetStepX = 20;
+                const offsetStepY = 30;
+                
+                for (let i = 0; i < numCopies; i++) {
+                    const copy = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const copyData = copy.data;
+                    
+                    const hue = Math.random() * 360;
+                    for (let j = 0; j < copyData.length; j += 4) {
+                        const sourceData = originalImageData.data;
+                        const a = sourceData[j + 3];
+                        
+                        if (a > 0) {
+                            const rgb = hslToRgb(hue / 360, 1, 0.5);
+                            copyData[j] = rgb[0];
+                            copyData[j + 1] = rgb[1];
+                            copyData[j + 2] = rgb[2];
+                            copyData[j + 3] = a;
+                        } else {
+                            copyData[j + 3] = 0;
+                        }
+                    }
+                    
+                    copies.push({
+                        imageData: copy,
+                        offsetX: 0,
+                        offsetY: 0,
+                        hue: hue,
+                        copyIndex: i,
+                        maxOffsetX: i * offsetStepX,
+                        maxOffsetY: i * offsetStepY
+                    });
+                }
+                
+                const offsetAnimationDuration = 2000;
+                const startTime = Date.now();
+                
+                function animateOffsetPhase() {
+                    const elapsed = Date.now() - startTime;
+                    const progress = Math.min(elapsed / offsetAnimationDuration, 1);
+                    
+                    const compositeImageData = ctx.createImageData(canvas.width, canvas.height);
+                    const compositeData = compositeImageData.data;
+                    
+                    for (let i = 0; i < compositeData.length; i += 4) {
+                        compositeData[i] = 0;
+                        compositeData[i + 1] = 0;
+                        compositeData[i + 2] = 0;
+                        compositeData[i + 3] = 0;
+                    }
+                    
+                    copies.forEach((copy) => {
+                        const copyData = copy.imageData.data;
+                        const currentOffsetX = Math.round(copy.maxOffsetX * progress);
+                        const currentOffsetY = Math.round(copy.maxOffsetY * progress);
+                        
+                        for (let idx = 0; idx < copyData.length; idx += 4) {
+                            const r = copyData[idx];
+                            const g = copyData[idx + 1];
+                            const b = copyData[idx + 2];
+                            const a = copyData[idx + 3];
+                            
+                            if (a > 0) {
+                                const pixelIndex = idx / 4;
+                                const y = Math.floor(pixelIndex / canvas.width);
+                                const x = pixelIndex % canvas.width;
+                                const newX = x + currentOffsetX;
+                                const newY = y + currentOffsetY;
+                                
+                                if (newX >= 0 && newX < canvas.width && newY >= 0 && newY < canvas.height) {
+                                    const destIdx = (newY * canvas.width + newX) * 4;
+                                    
+                                    const destAlpha = compositeData[destIdx + 3] / 255;
+                                    const srcAlpha = a / 255;
+                                    const outAlpha = srcAlpha + destAlpha * (1 - srcAlpha);
+                                    
+                                    if (outAlpha > 0) {
+                                        compositeData[destIdx] = Math.round((r * srcAlpha + compositeData[destIdx] * destAlpha * (1 - srcAlpha)) / outAlpha);
+                                        compositeData[destIdx + 1] = Math.round((g * srcAlpha + compositeData[destIdx + 1] * destAlpha * (1 - srcAlpha)) / outAlpha);
+                                        compositeData[destIdx + 2] = Math.round((b * srcAlpha + compositeData[destIdx + 2] * destAlpha * (1 - srcAlpha)) / outAlpha);
+                                        compositeData[destIdx + 3] = Math.round(outAlpha * 255);
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    
+                    ctx.putImageData(compositeImageData, 0, 0);
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(animateOffsetPhase);
+                    } else {
+                        setTimeout(animateRowOffsetPhase, 500);
+                    }
+                }
+                
+                function animateRowOffsetPhase() {
+                    const rowOffsetAnimationDuration = 2000;
+                    const rowStartTime = Date.now();
+                    
+                    function animateRowOffsets() {
+                        const elapsed = Date.now() - rowStartTime;
+                        const progress = Math.min(elapsed / rowOffsetAnimationDuration, 1);
+                        
+                        const compositeImageData = ctx.createImageData(canvas.width, canvas.height);
+                        const compositeData = compositeImageData.data;
+                        
+                        for (let i = 0; i < compositeData.length; i += 4) {
+                            compositeData[i] = 0;
+                            compositeData[i + 1] = 0;
+                            compositeData[i + 2] = 0;
+                            compositeData[i + 3] = 0;
+                        }
+                        
+                        copies.forEach((copy) => {
+                            const copyData = copy.imageData.data;
+                            
+                            for (let y = 0; y < canvas.height; y++) {
+                                const distanceFromBottom = canvas.height - 1 - y;
+                                const maxRowOffset = distanceFromBottom * 4;
+                                const currentRowOffset = maxRowOffset * progress;
+                                
+                                for (let x = 0; x < canvas.width; x++) {
+                                    const sourceIdx = (y * canvas.width + x) * 4;
+                                    const sourceAlpha = copyData[sourceIdx + 3];
+                                    
+                                    if (sourceAlpha > 128) {
+                                        const newX = (x - currentRowOffset + copy.maxOffsetX + canvas.width * 2) % canvas.width;
+                                        const destIdx = (y * canvas.width + Math.floor(newX)) * 4;
+                                        
+                                        const r1 = compositeData[destIdx] / 255;
+                                        const g1 = compositeData[destIdx + 1] / 255;
+                                        const b1 = compositeData[destIdx + 2] / 255;
+                                        const r2 = copyData[sourceIdx] / 255;
+                                        const g2 = copyData[sourceIdx + 1] / 255;
+                                        const b2 = copyData[sourceIdx + 2] / 255;
+                                        
+                                        compositeData[destIdx] = Math.round((1 - (1 - r1) * (1 - r2)) * 255);
+                                        compositeData[destIdx + 1] = Math.round((1 - (1 - g1) * (1 - g2)) * 255);
+                                        compositeData[destIdx + 2] = Math.round((1 - (1 - b1) * (1 - b2)) * 255);
+                                        compositeData[destIdx + 3] = 255;
+                                    }
+                                }
+                            }
+                        });
+                        
+                        ctx.putImageData(compositeImageData, 0, 0);
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(animateRowOffsets);
+                        } else {
+                            canvas.style.pointerEvents = "none";
+                            canvas.style.cursor = "auto";
+                        }
+                    }
+                    
+                    animateRowOffsets();
+                }
+                
+                animateOffsetPhase();
+            }
+            
+            function hslToRgb(h, s, l) {
+                let r, g, b;
+                
+                if (s === 0) {
+                    r = g = b = l;
+                } else {
+                    const hue2rgb = (p, q, t) => {
+                        if (t < 0) t += 1;
+                        if (t > 1) t -= 1;
+                        if (t < 1/6) return p + (q - p) * 6 * t;
+                        if (t < 1/2) return q;
+                        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+                        return p;
+                    };
+                    
+                    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                    const p = 2 * l - q;
+                    r = hue2rgb(p, q, h + 1/3);
+                    g = hue2rgb(p, q, h);
+                    b = hue2rgb(p, q, h - 1/3);
+                }
+                
+                return [
+                    Math.round(r * 255),
+                    Math.round(g * 255),
+                    Math.round(b * 255)
+                ];
+            }
+            
+            drawAnimationFrame();
         }
 
         function onOmaClick() {

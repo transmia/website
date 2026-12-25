@@ -1,5 +1,8 @@
 # LINKSS
 
+I try to link [wikipedia](https://en.wikipedia.org/) or other articles to everything that may need it.  
+(yes the wikipedia here is an example)
+
 ## The banner image
 
 Hiii here are i believe all the sources i used in the [banner image](../banner.png)!!

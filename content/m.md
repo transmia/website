@@ -10,7 +10,7 @@
 ## Cost
 
 65€ BTC + 33€ + 5€ shipping + ~10€ crypto fees = ~105€
-(and your ENTIRE FUCKING MENTAL HEALTH if you plan it like me buying RIGHT BEFORE THE DIP <3)
+(and your ENTIRE FUCKING MENTAL HEALTH if you plan it like me buying RIGHT BEFORE [THE DIP](https://bitview.space/studio/#chart=pc4xTsNAEAXQq1ifBqSNtbvO2ng6Im5AaBK5MPYkGcXyWvYiCJHPQkXP0TgCMhHQIKVgytH8P--IIKFhEBYSKi9t1PVScXR5f3d7BYWmPHA_gNZHDNwLDyB8XUCh8o3vQZB2D4Vw6KaaRlrGWCjUffkk7faU3UtbgxD4OUBhkBcGmUSdFoSFf9zuQrTjnqMyRKmbCn1XVhIOIB3nTuGhrPYgDH4Tvl0g3ECh89KG6c8aVtt0ZszMuKVNSGtK8hVU6rTWsf4Z44ril3_BnGXlBqM661zuOKql-3h9e_8X0M60WZqUdEb2egXlcpfrOLNmbtN54pK_fcX4CQ&from=2026-11-01&to=2026-12-24) <3)
 
 ## Dosage
 

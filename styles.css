@@ -148,6 +148,7 @@ body {
   padding-left: 10px;
   color: #9a6070;
   font-style: italic;
+  margin-left: 10px;
 }
 
 #content-inner img,
@@ -448,7 +449,7 @@ li::before {
   }
 
   #content-inner blockquote {
-    font-size: 16px;
+    font-size: 11px;
     padding-left: 8px;
   }
 
